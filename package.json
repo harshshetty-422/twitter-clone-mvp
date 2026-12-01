@@ -1,0 +1,21 @@
+{
+  "name": "twitter-clone-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace=@twitter-clone/api",
+    "dev:web": "npm run dev --workspace=@twitter-clone/web",
+    "build": "npm run build --workspace=@twitter-clone/api && npm run build --workspace=@twitter-clone/web",
+    "typecheck": "npm run typecheck --workspace=@twitter-clone/api && npm run typecheck --workspace=@twitter-clone/web",
+    "lint": "npm run lint --workspace=@twitter-clone/web",
+    "storybook": "npm run storybook --workspace=@twitter-clone/web",
+    "build-storybook": "npm run build-storybook --workspace=@twitter-clone/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
